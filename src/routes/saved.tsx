@@ -3,17 +3,10 @@ import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 import { MoreLikeThis } from '../components/saved/MoreLikeThis'
 import { getSponsor } from '../lib/auth/auth.functions'
 import { listSavedProperties } from '../server/saved-properties'
-import type { SavedProperty, SavedPropertyRow } from '../types/saved-property'
+import type { SavedPropertyRow } from '../types/saved-property'
 
 type SavedPageData = {
-  saved: SavedProperty[]
-}
-
-function withListing(row: SavedPropertyRow): SavedProperty {
-  return {
-    ...row,
-    listing: { title: '', description: null, location: null },
-  }
+  saved: SavedPropertyRow[]
 }
 
 export const Route = createFileRoute('/saved')({
@@ -28,7 +21,7 @@ export const Route = createFileRoute('/saved')({
     if (!result.ok) {
       throw new Error(result.error)
     }
-    return { saved: result.items.map(withListing) }
+    return { saved: result.items }
   },
   errorComponent: SavedError,
   component: SavedPage,
@@ -50,7 +43,7 @@ function SavedPage() {
           {saved.map((item) => (
             <li key={item.id}>
               <p>Property {item.property_id}</p>
-              <MoreLikeThis saved={item} />
+              <MoreLikeThis saved={item.property_id} />
             </li>
           ))}
         </ul>

@@ -1,7 +1,6 @@
 // Similar listings for one saved property. Ranking stays in searchPropertiesByText.
 import { createServerFn } from '@tanstack/react-start'
 import { useEffect, useState } from 'react'
-import type { SavedProperty } from '../../types/saved-property'
 
 type SimilarListing = {
   id: string
@@ -9,7 +8,7 @@ type SimilarListing = {
 }
 
 type MoreLikeThisProps = {
-  saved: SavedProperty
+  saved: string
 }
 
 const MAX_SIMILAR = 3
@@ -17,23 +16,28 @@ const MAX_SIMILAR = 3
 const findSimilarListings = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
   .handler(async ({ data }): Promise<SimilarListing[]> => {
-    const query = typeof data === 'string' ? data.trim() : ''
+    const propertyId = typeof data === 'string' ? data.trim() : ''
+    if (!propertyId) return []
+    const { createSupabaseServiceRoleClient } = await import('../../lib/supabase.server')
+    const supabase = createSupabaseServiceRoleClient()
+    const { data: listing, error } = await supabase
+      .from('properties')
+      .select('title, description, location')
+      .eq('id', propertyId)
+      .maybeSingle()
+    if (error || !listing) return []
+    const query = [listing.title, listing.description, listing.location]
+      .filter((part): part is string => typeof part === 'string' && part.trim().length > 0)
+      .join(' ')
+      .trim()
     if (!query) return []
     const { searchPropertiesByText } = await import('../../lib/property-search')
     const matches = await searchPropertiesByText(query, MAX_SIMILAR + 1)
     return matches.map((row) => ({ id: row.id, title: row.title }))
   })
 
-function listingQuery(saved: SavedProperty): string {
-  return [saved.listing.title, saved.listing.description, saved.listing.location]
-    .filter((part): part is string => typeof part === 'string' && part.trim().length > 0)
-    .join(' ')
-    .trim()
-}
-
 export function MoreLikeThis({ saved }: MoreLikeThisProps) {
-  const propertyId = saved.property_id
-  const query = listingQuery(saved)
+  const propertyId = saved
   const [items, setItems] = useState<SimilarListing[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
@@ -42,7 +46,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
 
     async function loadSimilar() {
       try {
-        const matches = await findSimilarListings({ data: query })
+        const matches = await findSimilarListings({ data: propertyId })
         const others = matches
           .filter((row) => row.id !== propertyId)
           .slice(0, MAX_SIMILAR)
@@ -61,7 +65,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
     return () => {
       ignore = true
     }
-  }, [propertyId, query])
+  }, [propertyId])
 
   if (status === 'loading') {
     return <p>Looking for similar listings…</p>
