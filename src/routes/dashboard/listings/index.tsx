@@ -95,6 +95,7 @@ function ListingsIndexPage() {
                 id: listing.id,
                 title: listing.title,
                 city: listing.city,
+                price: listing.price,
                 status: listing.status,
               }}
             />
