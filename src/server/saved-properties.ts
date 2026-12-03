@@ -6,7 +6,7 @@
  * Do not use the service-role client or the browser client here.
  */
 import { createServerFn } from '@tanstack/react-start'
-import type { SavedProperty, SavedPropertyListing } from '../types/saved-property'
+import type { SavedPropertyRow } from '../types/saved-property'
 
 type SavedRow = {
   id: string
@@ -46,26 +46,21 @@ export function savedRowBelongsToUser(
   return rowUserId === sessionUserId
 }
 
-function toSavedProperty(row: SavedRow, listing: SavedPropertyListing): SavedProperty {
+function toSavedProperty(row: SavedRow): SavedPropertyRow {
   return {
     id: row.id,
     user_id: row.user_id,
     property_id: row.property_id,
     created_at: row.created_at,
-    listing,
   }
 }
 
-function emptyListing(): SavedPropertyListing {
-  return { title: '', description: null, location: null }
-}
-
 export type ListSavedResult =
-  | { ok: true; items: SavedProperty[] }
+  | { ok: true; items: SavedPropertyRow[] }
   | { ok: false; error: string }
 
 export type SavePropertyResult =
-  | { ok: true; saved: SavedProperty }
+  | { ok: true; saved: SavedPropertyRow }
   | { ok: false; error: string }
 
 export type RemoveSavedResult =
@@ -121,47 +116,6 @@ function propertyIdFromBrowser(
   return { ok: true, propertyId }
 }
 
-async function listingFor(
-  supabase: Awaited<ReturnType<typeof sessionClient>>,
-  propertyId: string,
-): Promise<SavedPropertyListing> {
-  const { data, error } = await supabase
-    .from('properties')
-    .select('title, description, location')
-    .eq('id', propertyId)
-    .maybeSingle()
-
-  if (error || !data) return emptyListing()
-  return {
-    title: data.title,
-    description: data.description,
-    location: data.location,
-  }
-}
-
-async function listingsFor(
-  supabase: Awaited<ReturnType<typeof sessionClient>>,
-  propertyIds: string[],
-): Promise<Map<string, SavedPropertyListing>> {
-  const cards = new Map<string, SavedPropertyListing>()
-  if (propertyIds.length === 0) return cards
-
-  const { data, error } = await supabase
-    .from('properties')
-    .select('id, title, description, location')
-    .in('id', propertyIds)
-
-  if (error || !data) return cards
-  for (const row of data) {
-    cards.set(row.id, {
-      title: row.title,
-      description: row.description,
-      location: row.location,
-    })
-  }
-  return cards
-}
-
 export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ListSavedResult> => {
     const session = await openSession()
@@ -177,16 +131,10 @@ export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
     const rows = (data ?? []).filter((row) =>
       savedRowBelongsToUser(row.user_id, session.userId),
     )
-    const cards = await listingsFor(
-      session.supabase,
-      rows.map((row) => row.property_id),
-    )
 
     return {
       ok: true,
-      items: rows.map((row) =>
-        toSavedProperty(row, cards.get(row.property_id) ?? emptyListing()),
-      ),
+      items: rows.map((row) => toSavedProperty(row)),
     }
   },
 )
@@ -208,8 +156,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
 
     if (readError) return { ok: false, error: 'Could not check your shortlist.' }
     if (existing && savedRowBelongsToUser(existing.user_id, session.userId)) {
-      const listing = await listingFor(session.supabase, existing.property_id)
-      return { ok: true, saved: toSavedProperty(existing, listing) }
+      return { ok: true, saved: toSavedProperty(existing) }
     }
 
     const { data: inserted, error: insertError } = await shortlistTable(session.supabase)
@@ -224,8 +171,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
         .eq('property_id', property.propertyId)
         .maybeSingle()
       if (again && savedRowBelongsToUser(again.user_id, session.userId)) {
-        const listing = await listingFor(session.supabase, again.property_id)
-        return { ok: true, saved: toSavedProperty(again, listing) }
+        return { ok: true, saved: toSavedProperty(again) }
       }
       return { ok: false, error: 'Could not save this property.' }
     }
@@ -233,8 +179,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
     if (!inserted || !savedRowBelongsToUser(inserted.user_id, session.userId)) {
       return { ok: false, error: 'Could not save this property.' }
     }
-    const listing = await listingFor(session.supabase, inserted.property_id)
-    return { ok: true, saved: toSavedProperty(inserted, listing) }
+    return { ok: true, saved: toSavedProperty(inserted) }
   })
 
 export const removeSavedProperty = createServerFn({ method: 'POST' })
