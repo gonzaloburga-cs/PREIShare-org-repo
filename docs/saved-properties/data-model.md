@@ -35,14 +35,14 @@ Feature brief: `docs/saved-properties/feature-brief.md`
 
 ## Second-pass review (you write this, not the agent)
 
-- Reviewed SQL before apply:
-- Reviewer:
-- Date:
-- Problems sent back to the agent:
+- Reviewed SQL before apply: yes
+- Reviewer: Gonzalo Burga
+- Date: 2026-12-03
+- Problems sent back to the agent: none
 
 ## Apply status
 
-- Existing Supabase project label only (no URL with a key, no password):
+- Existing Supabase project label only (no URL with a key, no password): qonplfndsiwinvltcsgg
 - Applied / Not applied yet: Not applied yet
 - New Supabase project created: no
 
