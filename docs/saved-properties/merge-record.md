@@ -50,7 +50,7 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 - Merge commit id GitHub showed after merge: not merged
 - If squash or rebase created a different id than the commit pr-ci checked, both ids: not merged
 - Date and time merged: not merged
-- How this receipt reached the repo: follow-up pull request 4, https://github.com/gonzaloburga-cs/PREIShare-org-repo/pull/4. A direct push to main was not accepted. This receipt was not force-pushed, and branch protection was not turned off.
+- How this receipt reached the repo: follow-up pull request 4, https://github.com/gonzaloburga-cs/PREIShare-org-repo/pull/4, from branch docs/saved-properties-merge-record. A direct push to main was not accepted. This receipt was not force-pushed, and branch protection was not turned off.
 
 ## What this step did not do
 
