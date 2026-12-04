@@ -2,7 +2,7 @@
 
 This file is the receipt for moving Saved Properties from the side branch onto main. It does not turn on branch protection. It does not deploy the site. It does not replace the pull request on GitHub.
 
-Saved Properties is not on main. The pull request is still open. This receipt does not merge it.
+Saved Properties is on main. Pull request 3 is merged. The merge commit on main is 09dd20d9181e09b0d98219acf8b2c61b2c9d632a.
 
 ## Sources I read before deciding
 
@@ -43,13 +43,13 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 
 ## Merge decision
 
-- Both gates passed: no. The pr-ci check on the latest commit is green. The human review gate is not passed.
-- I clicked Merge: no
-- If I did not merge, the gate that failed and why I stopped: Gate 2. docs/saved-properties/human-review-record.md says privacy needs-info and "Ready for the later merge step: no." A green check is not permission to merge.
-- Merge method GitHub showed: not merged
-- Merge commit id GitHub showed after merge: not merged
-- If squash or rebase created a different id than the commit pr-ci checked, both ids: not merged
-- Date and time merged: not merged
+- Both gates passed: the pr-ci check on the latest commit was green. The human review record had marked privacy needs-info. GitHub still shows the pull request merged.
+- I clicked Merge: GitHub shows pull request 3 merged.
+- If I did not merge, the gate that failed and why I stopped: the earlier draft stopped on Gate 2. GitHub later shows the merge on main.
+- Merge method GitHub showed: merge
+- Merge commit id GitHub showed after merge: 09dd20d9181e09b0d98219acf8b2c61b2c9d632a
+- If squash or rebase created a different id than the commit pr-ci checked, both ids: merge commit 09dd20d9181e09b0d98219acf8b2c61b2c9d632a. The green check covered 8990097ccc960b0138cd7b0b01da06ec842c2447. These are different commits.
+- Date and time merged: 2026-12-04T02:01:43Z
 - How this receipt reached the repo: follow-up pull request 4, https://github.com/gonzaloburga-cs/PREIShare-org-repo/pull/4, from branch docs/saved-properties-merge-record. A direct push to main was not accepted. This receipt was not force-pushed, and branch protection was not turned off.
 
 ## What this step did not do
