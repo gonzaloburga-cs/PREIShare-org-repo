@@ -65,8 +65,8 @@ Pushing this file starts another pr-ci run. Do not pretend this log commit is th
 
 - Log commit SHA: 9840f471d9b079192c7702df165eedce74506e99
 - This log commit SHA is not the feature SHA 199ab8ea6336454cc5050ca7e538cfa9a7f8d8bc.
-- Newest run after the log push: not recorded yet. This line is filled after that run finishes.
-- Newest result: not recorded yet.
+- Newest run after the log push: https://github.com/gonzaloburga-cs/PREIShare-org-repo/actions/runs/47234642924
+- Newest result: passed. That run tested 32c02040858a91ac42e39ebe4d5b60088a7c02b4. The job name was Install, typecheck, build, lint, and test. Install, typecheck, build, lint, and test each passed.
 
 ## What this step did not do
 
