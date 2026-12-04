@@ -1,6 +1,6 @@
 // Single source of truth for investor-facing nav labels, paths, and page titles.
 
-export type DashboardNavPath = '/dashboard'
+export type DashboardNavPath = '/dashboard' | '/saved'
 
 export type NavItemConfig = {
   label: string
@@ -13,6 +13,11 @@ export const dashboardNavItems: NavItemConfig[] = [
     label: 'Home',
     path: '/dashboard',
     title: 'Dashboard overview',
+  },
+  {
+    label: 'Saved',
+    path: '/saved',
+    title: 'Saved properties',
   },
 ]
 

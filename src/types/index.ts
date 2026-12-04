@@ -12,3 +12,4 @@ export type {
 export type { ListingStatus } from "./listing-status";
 export type { Ownership, OwnershipRelationship } from "./ownership";
 export type { PropertyType } from "./property-type";
+export type { SavedProperty } from "./saved-property";
