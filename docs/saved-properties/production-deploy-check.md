@@ -7,6 +7,7 @@ Checked after the merge to main: yes
 
 - docs/vercel-hobby-setup.md
 - docs/setup/vercel-hobby-setup.md
+- docs/saved-properties/production-readiness.md
 - docs/saved-properties/merge-record.md
 
 The step name is docs/vercel-hobby-setup.md. The file in this repo is docs/setup/vercel-hobby-setup.md. The stable Production URL below is copied from that file.
