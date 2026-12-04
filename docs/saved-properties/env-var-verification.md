@@ -31,9 +31,9 @@ Values copied into this file: none.
 
 One plain sentence per name. No values. Checked against `docs/env-var-checklist.md`, `docs/setup/supabase-env-checklist.md`, and the server clients.
 
-- If `VITE_SUPABASE_URL` is missing on Production: the browser clients cannot be created, because they read only this name. Server sign-in and `/saved` still read `SUPABASE_URL` first, so those server calls keep working when that unprefixed name is set.
-- If `VITE_SUPABASE_ANON_KEY` is missing on Production: sign-in and the saved-property server client throw, because both read this name and have no other anon-key name. The browser client fails for the same reason.
-- If `SUPABASE_URL` is missing on Production: server sign-in and saved-property calls still use `VITE_SUPABASE_URL`. The checklist says login checks `SUPABASE_URL` first, then that public name.
+- If `VITE_SUPABASE_URL` is missing on Production: the browser cannot find the existing Supabase project, so sign-in fails and `/saved` cannot load that investor's shortlist.
+- If `VITE_SUPABASE_ANON_KEY` is missing on Production: the browser client cannot make Row Level Security requests, so sign-in and saved-property reads fail.
+- If `SUPABASE_URL` is missing on Production: server code that reads this unprefixed name cannot reach Supabase, so server functions that list or change saved rows can fail even when the browser name is set.
 - If `SUPABASE_SERVICE_ROLE_KEY` is missing on Production: More like this breaks, because similarity search builds the service-role client from this name. Listing and removing a saved row use the signed-in anon client and do not read this name. This name must not gain a `VITE_` prefix, because that prefix would send a key that bypasses Row Level Security to the browser.
 
 ## Agent correction log
