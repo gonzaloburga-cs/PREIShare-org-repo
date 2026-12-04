@@ -63,9 +63,10 @@ No earlier failure.
 
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: not committed yet. This line is not the feature SHA 199ab8ea6336454cc5050ca7e538cfa9a7f8d8bc.
-- Newest run after the log push: none. This file has not been pushed.
-- Newest result: not run yet. The passed result above is only the feature SHA.
+- Log commit SHA: 9840f471d9b079192c7702df165eedce74506e99
+- This log commit SHA is not the feature SHA 199ab8ea6336454cc5050ca7e538cfa9a7f8d8bc.
+- Newest run after the log push: not recorded yet. This line is filled after that run finishes.
+- Newest result: not recorded yet.
 
 ## What this step did not do
 
