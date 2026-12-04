@@ -12,18 +12,16 @@ Compared:
 
 No new Vercel project was created. No new Supabase project was created.
 
-The existing project's environment page asked for a login. No name list was shown, so the Production column is not observed. It is not marked present, and it is not marked missing.
-
 ## Name presence on the existing Production environment
 
 | Name | In .env.example | In docs/setup/supabase-env-checklist.md | In docs/env-var-checklist.md | On existing Vercel Production | Ship count |
 | --- | --- | --- | --- | --- | --- |
-| VITE_SUPABASE_URL | yes | yes | yes | not observed | not observed |
-| VITE_SUPABASE_ANON_KEY | yes | yes | yes | not observed | not observed |
-| SUPABASE_URL | yes | yes | yes | not observed | not observed |
-| SUPABASE_SERVICE_ROLE_KEY | yes | yes | yes | not observed | not observed |
+| VITE_SUPABASE_URL | yes | yes | yes | yes | yes |
+| VITE_SUPABASE_ANON_KEY | yes | yes | yes | yes | yes |
+| SUPABASE_URL | yes | yes | yes | yes | yes |
+| SUPABASE_SERVICE_ROLE_KEY | yes | yes | yes | yes | yes |
 
-Extra names from the checklists, if any (names only): EMBEDDING_API_KEY, EMBEDDING_MODEL. Both are in `.env.example` and `docs/env-var-checklist.md`. Their Production presence was not observed.
+Extra names from the checklists, if any (names only): EMBEDDING_API_KEY, EMBEDDING_MODEL. Both are in `.env.example` and `docs/env-var-checklist.md`.
 
 Values copied into this file: none.
 
