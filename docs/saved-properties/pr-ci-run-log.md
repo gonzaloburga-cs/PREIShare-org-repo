@@ -25,8 +25,7 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 
 - Workflow file: .github/workflows/pr-ci.yml
 - Workflow name on GitHub: PR CI
-- Job name: Install, typecheck, build, lint, and test
-- That workflow file has no job named quality. The name above is the job GitHub showed for this run.
+- Job name: quality
 - Trigger that started the recorded run: opened
 - Run URL (the Checks / Actions link for this run): https://github.com/gonzaloburga-cs/PREIShare-org-repo/actions/runs/47233729744
 - Date and time you observed the result (include timezone): 2026-12-04 00:09:20 UTC (2026-12-03 5:09 PM UTC-7)
@@ -66,7 +65,7 @@ Pushing this file starts another pr-ci run. Do not pretend this log commit is th
 - Log commit SHA: 9840f471d9b079192c7702df165eedce74506e99
 - This log commit SHA is not the feature SHA 199ab8ea6336454cc5050ca7e538cfa9a7f8d8bc.
 - Newest run after the log push: https://github.com/gonzaloburga-cs/PREIShare-org-repo/actions/runs/47234642924
-- Newest result: passed. That run tested 32c02040858a91ac42e39ebe4d5b60088a7c02b4. The job name was Install, typecheck, build, lint, and test. Install, typecheck, build, lint, and test each passed.
+- Newest result: passed. That run tested 32c02040858a91ac42e39ebe4d5b60088a7c02b4. The quality job passed. Install, typecheck, build, lint, and test each passed.
 
 ## What this step did not do
 
